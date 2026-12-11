@@ -17,7 +17,6 @@ npm run build    # сборка (tsc + vite build)
 src/
   api/
     mockApi.ts   — мок-API (имитирует будущий Spring backend: CRUD услуги/кабинеты/операторы, талоны, табло)
-    socket.ts    — STOMP-клиент (@stomp/stompjs + sockjs-client), включается через VITE_WS_URL
   layouts/       — общий каркас с боковым меню
   pages/
     KioskPage.tsx    — киоск самозаписи: выбор услуги, талон, авто-возврат через 60 с
@@ -35,11 +34,9 @@ src/
 
 ```
 VITE_API_BASE_URL=http://localhost:8080/api
-VITE_WS_URL=http://localhost:8080/ws
 ```
 
-2. Пока `VITE_WS_URL` не задан, табло обновляется опросом раз в 3 секунды. После задания —
-   клиент подписывается на STOMP-топик `/topic/board` (сообщение: `{"ticketNumber":"A-001","cabinetNumber":"205"}`).
+2. Табло и список ожидающих обновляются опросом API раз в 3 секунды.
 
 3. Замените вызовы `src/api/mockApi.ts` на реальные HTTP-запросы — сигнатуры совпадают с
    будущими REST-эндпоинтами из ТЗ.

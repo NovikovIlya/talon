@@ -57,7 +57,7 @@ export function KioskPage() {
         <Typography.Text type="secondary" className="text-2xl">
           Ваш номер талона
         </Typography.Text>
-        <div className="text-[160px] leading-none font-bold text-emerald-800 select-none">
+        <div className="text-[160px] leading-none font-bold text-blue-600 select-none">
           {issuedTicket.number}
         </div>
         <Typography.Text className="text-xl text-slate-600">

@@ -8,8 +8,8 @@ export function AntdProvider({ children }: { children: ReactNode }) {
       locale={ruRU}
       theme={{
         token: {
-          colorPrimary: '#0F5E32',
-          borderRadius: 10,
+          colorPrimary: '#1677ff',
+          borderRadius: 6,
           fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
         },
       }}

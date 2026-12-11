@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Typography } from 'antd';
 import { api } from '@/api/mockApi';
-import { onBoardEvent, isSocketEnabled } from '@/api/socket';
 import type { BoardEntry, Ticket } from '@/types';
 
 function playBeep() {
@@ -23,40 +22,43 @@ function playBeep() {
 }
 
 export function BoardPage() {
-  const [entries, setEntries] = useState<BoardEntry[]>([]);
+  const previousTopEntryRef = useRef<string | null>(null);
+  const hasLoadedBoardRef = useRef(false);
 
   const boardQuery = useQuery({
     queryKey: ['board'],
     queryFn: () => api.getBoard(),
-    refetchInterval: isSocketEnabled() ? false : 3000,
+    refetchInterval: 3000,
   });
 
   const waitingQuery = useQuery({
     queryKey: ['waitingPreview'],
     queryFn: () => api.getWaitingPreview(),
-    refetchInterval: isSocketEnabled() ? false : 3000,
+    refetchInterval: 3000,
   });
 
   useEffect(() => {
-    if (boardQuery.data) setEntries(boardQuery.data);
+    if (!boardQuery.data) return;
+
+    const topEntry = boardQuery.data[0];
+    const topEntryKey = topEntry ? `${topEntry.ticketNumber}:${topEntry.calledAt}` : null;
+    if (
+      hasLoadedBoardRef.current &&
+      topEntryKey &&
+      topEntryKey !== previousTopEntryRef.current
+    ) {
+      playBeep();
+    }
+
+    previousTopEntryRef.current = topEntryKey;
+    hasLoadedBoardRef.current = true;
   }, [boardQuery.data]);
 
-  useEffect(() => {
-    const off = onBoardEvent((entry) => {
-      setEntries((prev) =>
-        [{ ...entry, calledAt: new Date().toISOString() }, ...prev].slice(0, 8)
-      );
-      playBeep();
-    });
-    return () => {
-      off();
-    };
-  }, []);
-
+  const entries: BoardEntry[] = boardQuery.data ?? [];
   const waiting: Ticket[] = waitingQuery.data ?? [];
 
   return (
-    <div className="bg-slate-900 text-white rounded-2xl p-10 min-h-[75vh] flex flex-col gap-10">
+    <div className="bg-[#001529] text-white rounded-lg p-10 min-h-[75vh] flex flex-col gap-10">
       <Typography.Title level={2} className="!text-white !mb-0 text-center">
         Электронная очередь КФУ
       </Typography.Title>
@@ -68,13 +70,13 @@ export function BoardPage() {
         {entries.map((entry, idx) => (
           <div
             key={`${entry.ticketNumber}-${entry.calledAt}-${idx}`}
-            className="bg-slate-800 rounded-xl px-8 py-6 flex items-center justify-between"
+            className="bg-[#002140] rounded-lg px-8 py-6 flex items-center justify-between"
           >
-            <span className="text-[120px] leading-none font-bold text-amber-400">
+            <span className="text-[120px] leading-none font-bold text-blue-300">
               {entry.ticketNumber}
             </span>
             <span className="text-5xl font-semibold text-slate-300">кабинет</span>
-            <span className="text-[120px] leading-none font-bold text-emerald-400">
+            <span className="text-[120px] leading-none font-bold text-blue-400">
               {entry.cabinetNumber}
             </span>
           </div>
@@ -90,7 +92,7 @@ export function BoardPage() {
             {waiting.map((t) => (
               <span
                 key={t.id}
-                className="px-4 py-2 rounded-lg bg-slate-800 text-2xl font-semibold text-slate-200"
+                className="px-4 py-2 rounded-lg bg-[#002140] text-2xl font-semibold text-slate-200"
               >
                 {t.number}
               </span>

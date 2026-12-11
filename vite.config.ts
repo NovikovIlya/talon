@@ -8,17 +8,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      // sockjs-client рассчитан на Node-окружение и ожидает `global`
-      global: fileURLToPath(new URL('./src/shims/global.ts', import.meta.url)),
     },
-  },
-  define: {
-    global: 'globalThis',
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
-    esbuildOptions: {
-      define: { global: 'globalThis' },
-    },
   },
 });

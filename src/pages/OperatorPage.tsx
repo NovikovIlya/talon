@@ -146,7 +146,7 @@ export function OperatorPage() {
       <Card title="Текущий талон">
         {ticket ? (
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="text-4xl font-bold text-emerald-800">{ticket.number}</span>
+            <span className="text-4xl font-bold text-blue-600">{ticket.number}</span>
             <Space>
               <Button
                 type="primary"

@@ -31,7 +31,7 @@ export function AppLayout() {
         className="border-r border-slate-200"
       >
         <div className="flex items-center gap-2 px-4 py-4">
-          <DesktopOutlined style={{ fontSize: 22, color: '#0F5E32' }} />
+          <DesktopOutlined style={{ fontSize: 22, color: '#1677ff' }} />
           {!collapsed && (
             <span className="font-semibold text-slate-800 whitespace-nowrap">
               Электронная очередь
@@ -54,7 +54,7 @@ export function AppLayout() {
       <Layout>
         <Header className="bg-white border-b border-slate-200 px-6 flex items-center justify-between">
           <span className="text-slate-500 text-sm">
-            Демо-режим: данные замоканы, WebSocket подключится при запуске backend
+            Демо-режим: данные замоканы, табло обновляется каждые 3 секунды
           </span>
         </Header>
         <Content className="p-6 bg-slate-50">
