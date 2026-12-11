@@ -1,7 +1,7 @@
 # Электронная очередь КФУ — фронтенд-база
 
 React 18 + TypeScript + Vite + Redux Toolkit + Ant Design 5 + Tailwind CSS + React Router v6.
-Без Zustand, Axios и Material UI (по уточнению к ТЗ).
+
 
 ## Запуск
 
@@ -28,18 +28,6 @@ src/
   types/         — типы сущностей из ТЗ (Service, Cabinet, Operator, Ticket)
 ```
 
-## Подключение к реальному backend
-
-1. Создайте `.env`:
-
-```
-VITE_API_BASE_URL=http://localhost:8080/api
-```
-
-2. Табло и список ожидающих обновляются опросом API раз в 3 секунды.
-
-3. Замените вызовы `src/api/mockApi.ts` на реальные HTTP-запросы — сигнатуры совпадают с
-   будущими REST-эндпоинтами из ТЗ.
 
 ## Демо-режим
 
