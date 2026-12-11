@@ -1,4 +1,4 @@
-# Электронная очередь КФУ — фронтенд-база
+# Электронная очередь 
 
 React 18 + TypeScript + Vite + Redux Toolkit + Ant Design 5 + Tailwind CSS + React Router v6.
 
